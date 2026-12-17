@@ -1,0 +1,1442 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Branches | Student Management System | GGP Varanasi</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+:root {
+    --dark-teal: #123C3A;
+    --deep-teal: #075E54;
+    --emerald: #087F6B;
+    --mint: #EAF4F1;
+    --light-green: #D5EDE5;
+    --lime: #F0F7D9;
+    --white: #FFFFFF;
+    --dark-text: #243B3A;
+    --muted-text: #647572;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--mint);
+    color: var(--dark-text);
+    padding-top: 78px;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* NAVBAR */
+
+.main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 9999;
+    background: var(--dark-teal);
+    box-shadow: 0 3px 15px rgba(0,0,0,.12);
+}
+
+.main-header .navbar {
+    min-height: 78px;
+    padding: 10px 0;
+    background: var(--dark-teal);
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white !important;
+}
+
+.brand-icon {
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--emerald);
+    color: white;
+    border-radius: 10px;
+    font-size: 23px;
+}
+
+.brand-text {
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.brand-text span {
+    color: var(--lime);
+}
+
+.brand-text small {
+    display: block;
+    color: #d5e9e5;
+    font-size: 10px;
+    font-weight: 400;
+    margin-top: 4px;
+}
+
+.main-header .navbar-nav {
+    gap: 4px;
+}
+
+.main-header .nav-link {
+    color: #eaf5f2 !important;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 11px !important;
+    border-radius: 7px;
+    transition: .3s;
+}
+
+.main-header .nav-link:hover,
+.main-header .nav-link.active {
+    color: white !important;
+    background: var(--emerald);
+}
+
+.login-btn,
+.register-btn {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    transition: .3s;
+}
+
+.login-btn {
+    color: white;
+    border: 1px solid #d5e9e5;
+}
+
+.login-btn:hover {
+    background: white;
+    color: var(--dark-teal);
+}
+
+.register-btn {
+    background: var(--lime);
+    color: var(--dark-teal);
+}
+
+.register-btn:hover {
+    background: white;
+    color: var(--dark-teal);
+}
+
+.navbar-toggler {
+    border: 1px solid rgba(255,255,255,.6);
+}
+
+.navbar-toggler-icon {
+    filter: brightness(0) invert(1);
+}
+
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(163,230,53,.3);
+}
+
+/* HERO SECTION */
+
+.hero-section {
+    background: linear-gradient(120deg, #EAF4F1, #D5EDE5);
+    padding: 65px 0;
+}
+
+.hero-content {
+    padding-right: 20px;
+}
+
+.hero-small-title {
+    display: inline-block;
+    background: white;
+    padding: 8px 15px;
+    border-radius: 30px;
+    color: var(--emerald);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.hero-content h2 {
+    color: var(--dark-teal);
+    font-size: clamp(32px, 4vw, 47px);
+    line-height: 1.2;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.hero-content h2 span {
+    color: var(--emerald);
+}
+
+.hero-content p {
+    color: var(--muted-text);
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 560px;
+    margin-bottom: 25px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.hero-buttons .btn {
+    border-radius: 8px;
+    font-weight: 700;
+    padding: 11px 20px;
+}
+
+.hero-buttons .btn-success {
+    background: var(--emerald);
+    border-color: var(--emerald);
+}
+
+.hero-buttons .btn-success:hover {
+    background: var(--dark-teal);
+    border-color: var(--dark-teal);
+}
+
+.hero-buttons .btn-outline-light {
+    color: var(--dark-teal);
+    border-color: var(--emerald);
+}
+
+.hero-buttons .btn-outline-light:hover {
+    background: var(--emerald);
+    color: white;
+}
+
+.hero-image-box img {
+    width: 100%;
+    max-height: 370px;
+    object-fit: cover;
+    border-radius: 18px;
+    border: 5px solid white;
+    box-shadow: 0 8px 25px rgba(18,60,58,.12);
+}
+
+/* COMMON HEADINGS */
+
+.section-label,
+.digital-label {
+    color: var(--emerald);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+.section-title {
+    color: var(--dark-teal);
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin: 10px 0 18px;
+}
+
+.section-title span,
+.section-heading h2 strong,
+.sms-digital-section h2 strong {
+    color: var(--emerald);
+}
+
+.section-text {
+    color: var(--muted-text);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* INTRO */
+
+.courses-intro {
+    padding: 75px 0;
+    background: white;
+}
+
+.intro-image {
+    position: relative;
+}
+
+.intro-image img {
+    width: 100%;
+    height: 370px;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 7px 22px rgba(0,0,0,.09);
+}
+
+.intro-badge {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    padding: 12px 16px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.12);
+}
+
+.intro-badge i {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--light-green);
+    color: var(--emerald);
+    font-size: 21px;
+}
+
+.intro-badge strong,
+.intro-badge small {
+    display: block;
+}
+
+.intro-badge strong {
+    color: var(--dark-teal);
+}
+
+.intro-badge small {
+    color: var(--muted-text);
+}
+
+.intro-points {
+    margin-top: 20px;
+}
+
+.intro-points div {
+    color: var(--dark-text);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.intro-points i {
+    color: var(--emerald);
+    margin-right: 8px;
+}
+
+/* BRANCH SECTION */
+
+.branch-section {
+    background: var(--mint);
+    padding: 75px 0;
+}
+
+.section-heading {
+    max-width: 700px;
+    margin: 0 auto 35px;
+}
+
+.section-heading > span {
+    color: var(--emerald);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+.section-heading h2 {
+    color: var(--dark-teal);
+    font-size: 32px;
+    font-weight: 800;
+    margin: 9px 0;
+}
+
+.section-heading p {
+    color: var(--muted-text);
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* BRANCH CARDS */
+
+.branch-card {
+    position: relative;
+    height: 100%;
+    background: white;
+    border: 1px solid #e1ebe7;
+    border-top: 5px solid var(--emerald);
+    border-radius: 14px;
+    padding: 28px;
+    min-height: 370px;
+    box-shadow: 0 3px 12px rgba(18,60,58,.05);
+    transition: .3s;
+}
+
+.branch-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 9px 22px rgba(18,60,58,.10);
+}
+
+.branch-number {
+    position: absolute;
+    top: 20px;
+    right: 22px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    background: var(--emerald);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.branch-it,
+.branch-electronics,
+.branch-td,
+.branch-fd {
+    border-top-color: var(--emerald);
+}
+
+.branch-it .branch-number,
+.branch-electronics .branch-number,
+.branch-td .branch-number,
+.branch-fd .branch-number {
+    background: var(--emerald);
+}
+
+.branch-icon {
+    width: 62px;
+    height: 62px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin-bottom: 18px;
+    background: var(--light-green);
+    color: var(--emerald);
+}
+
+.branch-tag {
+    color: var(--emerald);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.branch-content h3 {
+    color: var(--dark-teal);
+    font-size: 24px;
+    font-weight: 800;
+    margin: 8px 0 12px;
+}
+
+.branch-content p {
+    color: var(--muted-text);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.subject-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 17px;
+}
+
+.subject-list span {
+    color: var(--dark-text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.subject-list i {
+    color: var(--emerald);
+    margin-right: 5px;
+}
+
+.branch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 19px;
+    color: var(--emerald);
+    font-size: 13px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.branch-btn:hover {
+    color: var(--dark-teal);
+    gap: 12px;
+}
+
+/* DIGITAL SECTION */
+
+.sms-digital-section {
+    background: white;
+    padding: 75px 0;
+}
+
+.sms-digital-section h2 {
+    color: var(--dark-teal);
+    font-size: 35px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin: 12px 0 18px;
+}
+
+.sms-digital-section .digital-description {
+    color: var(--muted-text);
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.digital-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 23px;
+}
+
+.digital-features div {
+    background: var(--mint);
+    padding: 14px 10px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--dark-text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.digital-features i {
+    color: var(--emerald);
+    font-size: 19px;
+}
+
+.digital-box {
+    background: linear-gradient(120deg, #EAF4F1, #D5EDE5);
+    border: 1px solid #dcebe5;
+    border-radius: 16px;
+    padding: 38px 25px;
+    text-align: center;
+    color: var(--dark-teal);
+}
+
+.digital-box > i {
+    font-size: 48px;
+    color: var(--emerald);
+}
+
+.digital-box h3 {
+    font-size: 23px;
+    font-weight: 800;
+    margin-top: 13px;
+}
+
+.digital-box p {
+    color: var(--muted-text);
+    font-size: 14px;
+}
+
+.digital-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--emerald);
+    color: white;
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+.digital-btn:hover {
+    background: var(--dark-teal);
+    color: white;
+}
+
+/* CTA */
+
+.course-cta {
+    background: linear-gradient(120deg, #EAF4F1, #D5EDE5);
+    padding: 55px 20px;
+    color: var(--dark-teal);
+    text-align: center;
+}
+
+.course-cta > .container > i {
+    font-size: 40px;
+    color: var(--emerald);
+}
+
+.course-cta h2 {
+    font-size: 32px;
+    font-weight: 800;
+    margin: 12px 0;
+}
+
+.course-cta p {
+    color: var(--muted-text);
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.cta-buttons {
+    margin-top: 22px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.cta-buttons .btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.cta-buttons .btn-light {
+    background: var(--emerald);
+    border-color: var(--emerald);
+    color: white;
+}
+
+.cta-buttons .btn-light:hover {
+    background: var(--dark-teal);
+    border-color: var(--dark-teal);
+}
+
+.cta-buttons .btn-outline-light {
+    border-color: var(--emerald);
+    color: var(--dark-teal);
+}
+
+.cta-buttons .btn-outline-light:hover {
+    background: var(--emerald);
+    color: white;
+}
+
+/* BUTTONS */
+
+.btn-primary {
+    background: var(--emerald);
+    border-color: var(--emerald);
+    color: white;
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    background: var(--dark-teal);
+    border-color: var(--dark-teal);
+}
+
+/* FOOTER */
+
+.footer {
+    background: var(--dark-teal);
+    color: white;
+    padding: 45px 0 18px;
+    margin-top: auto;
+}
+
+.footer h4,
+.footer h5 {
+    color: white;
+    margin-bottom: 16px;
+    font-weight: 700;
+}
+
+.footer h4 {
+    font-size: 19px;
+}
+
+.footer h5 {
+    font-size: 16px;
+}
+
+.footer p {
+    color: #c5d8d3;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.footer a {
+    display: block;
+    color: #c5d8d3;
+    font-size: 13px;
+    margin-bottom: 9px;
+    transition: .3s;
+}
+
+.footer a:hover {
+    color: var(--lime);
+}
+
+.social-icons {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.social-icons a {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,.12);
+    color: white;
+    border-radius: 50%;
+    margin: 0;
+}
+
+.social-icons a:hover {
+    background: var(--emerald);
+}
+
+.footer hr {
+    border-color: rgba(255,255,255,.2);
+    margin: 28px 0 18px;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.footer-bottom p {
+    margin: 0;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 991px) {
+    .main-header .navbar-collapse {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--dark-teal);
+        padding: 15px 20px 20px;
+        border-top: 1px solid rgba(255,255,255,.15);
+        box-shadow: 0 7px 16px rgba(0,0,0,.15);
+        max-height: 75vh;
+        overflow-y: auto;
+    }
+
+    .main-header .navbar-nav {
+        width: 100%;
+        align-items: stretch !important;
+        gap: 5px;
+    }
+
+    .main-header .nav-item {
+        width: 100%;
+    }
+
+    .main-header .nav-link {
+        display: block;
+        padding: 11px 13px !important;
+    }
+
+    .login-btn,
+    .register-btn {
+        display: block;
+        margin-top: 8px;
+    }
+
+    .main-header .navbar-nav .ms-lg-3,
+    .main-header .navbar-nav .ms-lg-2 {
+        margin-left: 0 !important;
+    }
+
+    .hero-content {
+        padding-right: 0;
+        margin-bottom: 25px;
+    }
+
+    .branch-card {
+        min-height: auto;
+    }
+}
+
+@media (max-width: 767px) {
+    .hero-section {
+        padding: 45px 0;
+    }
+
+    .hero-content h2 {
+        font-size: 34px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+    }
+
+    .courses-intro,
+    .branch-section,
+    .sms-digital-section {
+        padding: 55px 0;
+    }
+
+    .intro-image img {
+        height: 280px;
+    }
+
+    .section-title,
+    .sms-digital-section h2 {
+        font-size: 29px;
+    }
+
+    .section-heading h2 {
+        font-size: 27px;
+    }
+
+    .branch-card {
+        padding: 24px;
+    }
+
+    .branch-content h3 {
+        font-size: 22px;
+    }
+
+    .digital-features {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .course-cta h2 {
+        font-size: 27px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .brand-icon {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        font-size: 21px;
+    }
+
+    .brand-text {
+        font-size: 14px;
+    }
+
+    .brand-text small {
+        font-size: 9px;
+    }
+
+    .hero-content h2 {
+        font-size: 29px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .intro-image img {
+        height: 240px;
+    }
+
+    .subject-list {
+        grid-template-columns: 1fr;
+    }
+
+    .digital-features {
+        grid-template-columns: 1fr;
+    }
+
+    .course-cta h2 {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="main-header">
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid px-lg-5">
+
+            <a class="navbar-brand" href="{% url 'home' %}">
+                <span class="brand-icon">
+                    <i class="bi bi-mortarboard-fill"></i>
+                </span>
+
+                <span class="brand-text">
+                    GGP <span>STUDENT PORTAL</span>
+                    <small>Government Girls' Polytechnic, Varanasi</small>
+                </span>
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#ggpNavbar"
+                    aria-controls="ggpNavbar"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="ggpNavbar">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'home' %}">
+                            <i class="bi bi-house-door"></i> Home
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'aboutus' %}">About Us</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{% url 'branch' %}">Branches</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'gallery' %}">Gallery</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'noticeboard' %}">Notice Board</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'home' %}#contact">Contact</a>
+                    </li>
+
+                    <li class="nav-item ms-lg-3">
+                        <a class="login-btn" href="{% url 'loginform' %}">
+                            <i class="bi bi-box-arrow-in-right"></i> Login
+                        </a>
+                    </li>
+
+                    <li class="nav-item ms-lg-2">
+                        <a class="register-btn" href="{% url 'register' %}">
+                            Register <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <div class="col-lg-6">
+                <div class="hero-content">
+
+                    <span class="hero-small-title">
+                        <i class="bi bi-mortarboard-fill"></i>
+                        GGP VARANASI
+                    </span>
+
+                    <h2>
+                        Explore Our
+                        <span>Diploma Branches</span>
+                    </h2>
+
+                    <p>
+                        Explore the different diploma branches at
+                        Government Girls' Polytechnic Varanasi.
+                        Learn about technical education, subjects
+                        and student services.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#branches" class="btn btn-success btn-lg">
+                            <i class="bi bi-book-half me-2"></i>
+                            Explore Branches
+                        </a>
+
+                        <a href="#about-branches" class="btn btn-outline-light btn-lg">
+                            Learn More
+                            <i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="hero-image-box">
+                    <img src="{% static 'webapp2/image/welcome2.webp' %}"
+                         alt="GGP Varanasi Diploma Branches">
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- INTRODUCTION -->
+
+<section class="courses-intro" id="about-branches">
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+                <div class="intro-image">
+
+                    <img src="{% static 'webapp2/image/computer lap.jpg' %}"
+                         alt="Polytechnic Students">
+
+                    <div class="intro-badge">
+                        <i class="bi bi-award-fill"></i>
+                        <div>
+                            <strong>Technical Education</strong>
+                            <small>Learn • Practice • Grow</small>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+
+                <span class="section-label">OUR PROGRAMS</span>
+
+                <h2 class="section-title">
+                    Our Branches at
+                    <span>GGP Varanasi</span>
+                </h2>
+
+                <p class="section-text">
+                    Government Girls' Polytechnic Varanasi provides
+                    technical education through different branches.
+                    This page provides basic information about the
+                    branches available at the college.
+                </p>
+
+                <p class="section-text">
+                    The Student Management System helps students
+                    access important information such as profile,
+                    attendance, marks, fees and notices through
+                    a digital platform.
+                </p>
+
+                <div class="intro-points">
+                    <div><i class="bi bi-check-circle-fill"></i> Diploma Branch Information</div>
+                    <div><i class="bi bi-check-circle-fill"></i> Student Management Services</div>
+                    <div><i class="bi bi-check-circle-fill"></i> Attendance and Marks Information</div>
+                    <div><i class="bi bi-check-circle-fill"></i> Fees and Notice Information</div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOUR BRANCHES -->
+
+<section class="branch-section" id="branches">
+    <div class="container">
+
+        <div class="text-center section-heading">
+            <span>OUR BRANCHES</span>
+            <h2>Explore Our <strong>Branches</strong></h2>
+            <p>
+                Choose a technical field and build your knowledge,
+                skills and professional career.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- IT -->
+
+            <div class="col-lg-6">
+                <div class="branch-card branch-it">
+
+                    <div class="branch-number">01</div>
+
+                    <div class="branch-icon">
+                        <i class="bi bi-laptop-fill"></i>
+                    </div>
+
+                    <div class="branch-content">
+                        <span class="branch-tag">DIPLOMA BRANCH</span>
+
+                        <h3>Information Technology</h3>
+
+                        <p>
+                            Learn programming, web technologies,
+                            databases, networking and modern
+                            information technology concepts.
+                        </p>
+
+                        <div class="subject-list">
+                            <span><i class="bi bi-check-circle-fill"></i> Programming</span>
+                            <span><i class="bi bi-check-circle-fill"></i> Web Development</span>
+                            <span><i class="bi bi-check-circle-fill"></i> Database</span>
+                            <span><i class="bi bi-check-circle-fill"></i> Computer Networks</span>
+                        </div>
+
+                        <a href="#" class="branch-btn">
+                            Explore IT <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ELECTRONICS -->
+
+            <div class="col-lg-6">
+                <div class="branch-card branch-electronics">
+
+                    <div class="branch-number">02</div>
+
+                    <div class="branch-icon">
+                        <i class="bi bi-cpu-fill"></i>
+                    </div>
+
+                    <div class="branch-content">
+                        <span class="branch-tag">DIPLOMA BRANCH</span>
+
+                        <h3>Electronics</h3>
+
+                        <p>
+                            Develop knowledge of electronic systems,
+                            circuits, digital electronics and
+                            practical electronic applications.
+                        </p>
+
+                        <div class="subject-list">
+                            <span><i class="bi bi-check-circle-fill"></i> Electronic Circuits</span>
+                            <span><i class="bi bi-check-circle-fill"></i> Digital Electronics</span>
+                            <span><i class="bi bi-check-circle-fill"></i> Communication</span>
+                            <span><i class="bi bi-check-circle-fill"></i> Practical Training</span>
+                        </div>
+
+                        <a href="#" class="branch-btn">
+                            Explore Electronics <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- TD -->
+
+            <div class="col-lg-6">
+                <div class="branch-card branch-td">
+
+                    <div class="branch-number">03</div>
+
+                    <div class="branch-icon">
+                        <i class="bi bi-rulers"></i>
+                    </div>
+
+                    <div class="branch-content">
+                        <span class="branch-tag">DIPLOMA BRANCH</span>
+
+                        <h3>TD</h3>
+
+                        <p>
+                            Build technical knowledge through
+                            practical learning, design concepts
+                            and industry-oriented skills.
+                        </p>
+
+                        <div class="subject-list">
+                            <span><i class="bi bi-check-circle-fill"></i> Technical Drawing</span>
+                            <span><i class="bi bi-check-circle-fill"></i> Design Concepts</span>
+                            <span><i class="bi bi-check-circle-fill"></i> Practical Work</span>
+                            <span><i class="bi bi-check-circle-fill"></i> Technical Skills</span>
+                        </div>
+
+                        <a href="#" class="branch-btn">
+                            Explore TD <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- FD -->
+
+            <div class="col-lg-6">
+                <div class="branch-card branch-fd">
+
+                    <div class="branch-number">04</div>
+
+                    <div class="branch-icon">
+                        <i class="bi bi-palette-fill"></i>
+                    </div>
+
+                    <div class="branch-content">
+                        <span class="branch-tag">DIPLOMA BRANCH</span>
+
+                        <h3>FD</h3>
+
+                        <p>
+                            Develop creative, technical and practical
+                            skills with an emphasis on design,
+                            creativity and professional development.
+                        </p>
+
+                        <div class="subject-list">
+                            <span><i class="bi bi-check-circle-fill"></i> Design Skills</span>
+                            <span><i class="bi bi-check-circle-fill"></i> Creative Work</span>
+                            <span><i class="bi bi-check-circle-fill"></i> Practical Training</span>
+                            <span><i class="bi bi-check-circle-fill"></i> Professional Skills</span>
+                        </div>
+
+                        <a href="#" class="branch-btn">
+                            Explore FD <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- STUDENT MANAGEMENT SYSTEM -->
+
+<section class="sms-digital-section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-7">
+
+                <span class="digital-label">STUDENT MANAGEMENT SYSTEM</span>
+
+                <h2>
+                    Manage Your Academic
+                    <strong>Journey Digitally</strong>
+                </h2>
+
+                <p class="digital-description">
+                    The Student Management System provides a
+                    convenient digital platform for managing
+                    important student-related information.
+                </p>
+
+                <div class="digital-features">
+
+                    <div>
+                        <i class="bi bi-person-vcard-fill"></i>
+                        <span>Student Profile</span>
+                    </div>
+
+                    <div>
+                        <i class="bi bi-calendar-check-fill"></i>
+                        <span>Attendance</span>
+                    </div>
+
+                    <div>
+                        <i class="bi bi-bar-chart-fill"></i>
+                        <span>Marks & Results</span>
+                    </div>
+
+                    <div>
+                        <i class="bi bi-bell-fill"></i>
+                        <span>Notices</span>
+                    </div>
+
+                    <div>
+                        <i class="bi bi-cash-stack"></i>
+                        <span>Fees</span>
+                    </div>
+
+                    <div>
+                        <i class="bi bi-book-fill"></i>
+                        <span>Academic Information</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="digital-box">
+
+                    <i class="bi bi-mortarboard-fill"></i>
+
+                    <h3>GGP Student Portal</h3>
+
+                    <p>
+                        One platform for important
+                        student services.
+                    </p>
+
+                    <a href="{% url 'loginform' %}" class="digital-btn">
+                        Visit Student Portal
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+
+<section class="course-cta">
+    <div class="container">
+
+        <i class="bi bi-mortarboard-fill"></i>
+
+        <h2>Access Your Student Portal</h2>
+
+        <p>
+            Login to access your profile, attendance, marks, fees,
+            notices and other student management services.
+        </p>
+
+        <div class="cta-buttons">
+
+            <a href="{% url 'aboutus' %}" class="btn btn-light">
+                About GGP
+                <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+
+            <a href="{% url 'gallery' %}" class="btn btn-outline-light">
+                View Gallery
+                <i class="bi bi-images ms-2"></i>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer" id="contact">
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-lg-4">
+                <h4>
+                    <i class="bi bi-mortarboard-fill me-2"></i>
+                    Student Management System
+                </h4>
+
+                <p>
+                    A digital platform designed to manage
+                    student information, attendance, marks,
+                    courses and fees efficiently.
+                </p>
+            </div>
+
+            <div class="col-lg-2 col-md-6">
+                <h5>Quick Links</h5>
+
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'aboutus' %}">About Us</a>
+                <a href="{% url 'branch' %}">Branches</a>
+                <a href="{% url 'gallery' %}">Gallery</a>
+            </div>
+
+            <div class="col-lg-2 col-md-6">
+                <h5>Student</h5>
+
+                <a href="{% url 'loginform' %}">Login</a>
+                <a href="{% url 'register' %}">Register</a>
+                <a href="{% url 'loginform' %}">Dashboard</a>
+                <a href="{% url 'loginform' %}">Attendance</a>
+            </div>
+
+            <div class="col-lg-4">
+                <h5>Contact Us</h5>
+
+                <p>
+                    <i class="bi bi-geo-alt-fill me-2"></i>
+                    Varanasi, Uttar Pradesh, India
+                </p>
+
+                <p>
+                    <i class="bi bi-telephone-fill me-2"></i>
+                    +91 1234567890
+                </p>
+
+                <p>
+                    <i class="bi bi-envelope-fill me-2"></i>
+                    info@ggpvaranasi.com
+                </p>
+
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="footer-bottom">
+            <p>© 2026 Government Girls' Polytechnic Varanasi. All Rights Reserved.</p>
+            <p>Student Management System</p>
+        </div>
+
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

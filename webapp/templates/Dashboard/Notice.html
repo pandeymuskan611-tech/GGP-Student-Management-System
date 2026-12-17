@@ -1,0 +1,759 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Notices | GGP Varanasi</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f3f7f6;
+    color: #243b3a;
+}
+
+/* NAVBAR */
+.student-header {
+    height: 75px;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    color: white;
+    background: linear-gradient(110deg, #123c3a, #087f6b);
+    border-bottom: 3px solid #a3e635;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+}
+
+.header-brand h4 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.header-brand h4 i {
+    color: #bef264;
+    margin-right: 8px;
+}
+
+.header-brand p {
+    color: #d1fae5;
+    font-size: 12px;
+    margin: 4px 0 0 28px;
+}
+
+.student-header-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.notification-btn {
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    background: rgba(255,255,255,0.13);
+    color: white;
+    font-size: 18px;
+}
+
+.notification-btn:hover {
+    background: #a3e635;
+    color: #123c3a;
+}
+
+.student-mini-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.student-mini-profile strong {
+    font-size: 14px;
+    color: white;
+}
+
+.profile-icon {
+    width: 42px;
+    height: 42px;
+    background: #d9f99d;
+    color: #14532d;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+}
+
+/* WRAPPER */
+.dashboard-wrapper {
+    display: flex;
+    padding-top: 75px;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.student-sidebar {
+    width: 250px;
+    height: calc(100vh - 75px);
+    position: fixed;
+    top: 75px;
+    left: 0;
+    bottom: 0;
+    padding: 24px 15px;
+    background: linear-gradient(180deg, #123c3a, #075e54);
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #a3e635 #123c3a;
+}
+
+.student-sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.student-sidebar::-webkit-scrollbar-thumb {
+    background: #a3e635;
+    border-radius: 10px;
+}
+
+.sidebar-title {
+    color: white;
+    font-size: 17px;
+    font-weight: 700;
+    padding: 0 12px 20px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.18);
+}
+
+.sidebar-title i {
+    color: #bef264;
+    margin-right: 8px;
+}
+
+.student-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.student-menu-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    border-radius: 9px;
+    color: #e0f2f1;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.student-menu-link i {
+    width: 21px;
+    font-size: 17px;
+}
+
+.student-menu-link:hover {
+    background: rgba(190,242,100,0.17);
+    color: white;
+    transform: translateX(3px);
+}
+
+.student-menu-link.active {
+    background: #a3e635;
+    color: #173b32;
+    font-weight: 700;
+}
+
+.menu-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.2);
+    margin: 13px 5px;
+}
+
+.logout-link {
+    color: #fecaca;
+}
+
+/* MAIN CONTENT */
+.student-main {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    padding: 28px;
+}
+
+/* PAGE HEADER */
+.page-heading {
+    background: linear-gradient(115deg, #123c3a, #087f6b);
+    color: white;
+    padding: 28px 30px;
+    border-radius: 17px;
+    margin-bottom: 22px;
+    box-shadow: 0 7px 20px rgba(8,127,107,0.12);
+}
+
+.page-heading .small-title {
+    color: #bef264;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.page-heading h1 {
+    font-size: 27px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.page-heading p {
+    color: #d1fae5;
+    font-size: 14px;
+    margin: 0;
+    line-height: 1.7;
+}
+
+/* SUMMARY CARDS */
+.summary-section {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+    margin-bottom: 22px;
+}
+
+.summary-card {
+    background: white;
+    padding: 19px;
+    border-radius: 13px;
+    border: 1px solid #e2eeeb;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: 0.3s;
+}
+
+.summary-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.07);
+}
+
+.summary-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+}
+
+.summary-card span {
+    color: #718783;
+    font-size: 12px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.summary-card h2 {
+    font-size: 23px;
+    margin: 0;
+}
+
+.blue-card .summary-icon {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.blue-card h2 {
+    color: #2563eb;
+}
+
+.green-card .summary-icon {
+    background: #d1fae5;
+    color: #087f6b;
+}
+
+.green-card h2 {
+    color: #087f6b;
+}
+
+.orange-card .summary-icon {
+    background: #ffedd5;
+    color: #ea580c;
+}
+
+.orange-card h2 {
+    color: #ea580c;
+}
+
+/* NOTICE CONTAINER */
+.dashboard-box {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    border: 1px solid #e2eeeb;
+    margin-bottom: 22px;
+}
+
+.box-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.box-heading h3 {
+    font-size: 18px;
+    color: #123c3a;
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+.box-heading h3 i {
+    color: #087f6b;
+    margin-right: 7px;
+}
+
+.box-heading p {
+    font-size: 12px;
+    color: #82938f;
+    margin: 0;
+}
+
+/* NOTICE ITEMS */
+.notice-item {
+    display: flex;
+    gap: 15px;
+    padding: 18px 5px;
+    border-bottom: 1px solid #edf3f1;
+}
+
+.notice-item:last-child {
+    border-bottom: none;
+}
+
+.notice-icon {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.blue-notice {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.notice-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.notice-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 7px;
+}
+
+.notice-item h5 {
+    font-size: 15px;
+    color: #243b3a;
+    margin: 0;
+    font-weight: 700;
+}
+
+.notice-item p {
+    color: #718783;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 7px;
+    white-space: pre-line;
+}
+
+.notice-item small {
+    color: #087f6b;
+    font-size: 11px;
+}
+
+.notice-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.normal-badge {
+    background: #d1fae5;
+    color: #087f6b;
+}
+
+/* EMPTY NOTICE */
+.empty-notice {
+    text-align: center;
+    padding: 45px 15px;
+}
+
+.empty-notice i {
+    font-size: 45px;
+    color: #087f6b;
+}
+
+.empty-notice h5 {
+    margin-top: 15px;
+    color: #123c3a;
+    font-weight: 700;
+}
+
+.empty-notice p {
+    color: #82938f;
+    font-size: 13px;
+}
+
+/* FOOTER */
+.student-footer {
+    margin-left: 250px;
+    background: #123c3a;
+    color: #d1fae5;
+    text-align: center;
+    padding: 17px;
+}
+
+.student-footer p {
+    margin: 0;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 1100px) {
+    .summary-section {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 767px) {
+    .student-header {
+        height: 65px;
+        padding: 0 12px;
+    }
+
+    .header-brand h4 {
+        font-size: 12px;
+    }
+
+    .header-brand p {
+        font-size: 10px;
+        margin-left: 0;
+    }
+
+    .student-mini-profile strong {
+        display: none;
+    }
+
+    .student-header-right {
+        gap: 8px;
+    }
+
+    .student-sidebar {
+        width: 70px;
+        height: calc(100vh - 65px);
+        top: 65px;
+        padding: 15px 7px;
+    }
+
+    .sidebar-title {
+        text-align: center;
+        font-size: 0;
+        padding: 10px 0 15px;
+    }
+
+    .sidebar-title i {
+        font-size: 20px;
+        margin: 0;
+    }
+
+    .student-menu-link {
+        justify-content: center;
+        padding: 12px 4px;
+    }
+
+    .student-menu-link span {
+        display: none;
+    }
+
+    .dashboard-wrapper {
+        padding-top: 65px;
+    }
+
+    .student-main {
+        margin-left: 70px;
+        width: calc(100% - 70px);
+        padding: 15px 10px;
+    }
+
+    .page-heading {
+        padding: 20px;
+    }
+
+    .page-heading h1 {
+        font-size: 22px;
+    }
+
+    .summary-section {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-box {
+        padding: 16px;
+    }
+
+    .notice-item {
+        gap: 10px;
+    }
+
+    .notice-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .student-footer {
+        margin-left: 70px;
+        padding: 15px 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="student-header">
+    <div class="header-brand">
+        <h4>
+            <i class="bi bi-mortarboard-fill"></i>
+            Government Girls' Polytechnic Varanasi
+        </h4>
+        <p>Student Management System</p>
+    </div>
+
+    <div class="student-header-right">
+        <button class="notification-btn" type="button" aria-label="Notifications">
+            <i class="bi bi-bell-fill"></i>
+        </button>
+
+        <div class="student-mini-profile">
+            <div class="profile-icon">
+                <i class="bi bi-person-fill"></i>
+            </div>
+            <strong>{{ student.name }}</strong>
+        </div>
+    </div>
+</header>
+
+<div class="dashboard-wrapper">
+
+<!-- SIDEBAR -->
+<aside class="student-sidebar">
+    <div class="sidebar-title">
+        <i class="bi bi-grid-1x2-fill"></i>
+        Student Portal
+    </div>
+
+    <nav class="student-menu">
+
+        <a href="{% url 'student_dashboard' %}" class="student-menu-link">
+            <i class="bi bi-house-door-fill"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="{% url 'student_profile' %}" class="student-menu-link">
+            <i class="bi bi-person-fill"></i>
+            <span>My Profile</span>
+        </a>
+
+        <a href="{% url 'student_branch' %}" class="student-menu-link">
+            <i class="bi bi-book-fill"></i>
+            <span>My Courses</span>
+        </a>
+
+        <a href="{% url 'student_attendance' %}" class="student-menu-link">
+            <i class="bi bi-calendar-check-fill"></i>
+            <span>My Attendance</span>
+        </a>
+
+        <a href="{% url 'student_marks' %}" class="student-menu-link">
+            <i class="bi bi-bar-chart-fill"></i>
+            <span>My Marks</span>
+        </a>
+
+        <a href="{% url 'student_fee' %}" class="student-menu-link">
+            <i class="bi bi-cash-coin"></i>
+            <span>My Fees</span>
+        </a>
+
+        <a href="{% url 'student_hostelfee' %}" class="student-menu-link">
+            <i class="bi bi-building-fill"></i>
+            <span>Hostel Fee</span>
+        </a>
+
+        <a href="{% url 'student_notice' %}" class="student-menu-link active">
+            <i class="bi bi-bell-fill"></i>
+            <span>Notices</span>
+        </a>
+
+        <div class="menu-divider"></div>
+
+        <a href="{% url 'student_logout' %}" class="student-menu-link logout-link">
+            <i class="bi bi-box-arrow-right"></i>
+            <span>Logout</span>
+        </a>
+
+    </nav>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="student-main">
+
+    <!-- PAGE HEADING -->
+    <section class="page-heading">
+        <p class="small-title">STUDENT PORTAL</p>
+        <h1><i class="bi bi-megaphone-fill"></i> Notice Board</h1>
+        <p>
+            Welcome, {{ student.name }}. Here you can check the latest
+            college announcements and important academic updates.
+        </p>
+    </section>
+
+    <!-- SUMMARY CARDS -->
+    <section class="summary-section">
+
+        <div class="summary-card blue-card">
+            <div class="summary-icon">
+                <i class="bi bi-bell-fill"></i>
+            </div>
+            <div>
+                <span>Total Notices</span>
+                <h2>{{ total_notices }}</h2>
+            </div>
+        </div>
+
+        <div class="summary-card green-card">
+            <div class="summary-icon">
+                <i class="bi bi-check-circle-fill"></i>
+            </div>
+            <div>
+                <span>Active Notices</span>
+                <h2>{{ notices.count }}</h2>
+            </div>
+        </div>
+
+        <div class="summary-card orange-card">
+            <div class="summary-icon">
+                <i class="bi bi-megaphone-fill"></i>
+            </div>
+            <div>
+                <span>Notice Board</span>
+                <h2>Active</h2>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- NOTICE LIST -->
+    <section class="dashboard-box">
+
+        <div class="box-heading">
+            <div>
+                <h3>
+                    <i class="bi bi-megaphone-fill"></i>
+                    Latest College Notices
+                </h3>
+                <p>Important announcements for students</p>
+            </div>
+        </div>
+
+        {% for notice in notices %}
+
+        <div class="notice-item">
+
+            <div class="notice-icon blue-notice">
+                <i class="bi bi-megaphone-fill"></i>
+            </div>
+
+            <div class="notice-content">
+
+                <div class="notice-top">
+                    <h5>{{ notice.title }}</h5>
+
+                    <span class="notice-badge normal-badge">
+                        New Notice
+                    </span>
+                </div>
+
+                <p>{{ notice.message }}</p>
+
+                <small>
+                    <i class="bi bi-calendar3"></i>
+                    {{ notice.created_at|date:"d M Y, h:i A" }}
+                </small>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty-notice">
+            <i class="bi bi-bell-slash"></i>
+
+            <h5>No Notices Available</h5>
+
+            <p>
+                There are currently no active college notices.
+            </p>
+        </div>
+
+        {% endfor %}
+
+    </section>
+
+</main>
+</div>
+
+<!-- FOOTER -->
+<footer class="student-footer">
+    <p>
+        © 2026 Government Girls' Polytechnic Varanasi.
+        Student Management System.
+    </p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

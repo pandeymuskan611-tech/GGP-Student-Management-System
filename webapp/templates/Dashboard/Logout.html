@@ -1,0 +1,698 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Logout | Student Dashboard | GGP Varanasi</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f3f7f6;
+    color: #243b3a;
+}
+
+/* NAVBAR */
+.student-header {
+    height: 75px;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    color: white;
+    background: linear-gradient(110deg, #123c3a, #087f6b);
+    border-bottom: 3px solid #a3e635;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+}
+
+.header-brand h4 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.header-brand h4 i {
+    color: #bef264;
+    margin-right: 8px;
+}
+
+.header-brand p {
+    color: #d1fae5;
+    font-size: 12px;
+    margin: 4px 0 0 28px;
+}
+
+.student-header-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.notification-btn {
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    background: rgba(255,255,255,0.13);
+    color: white;
+    font-size: 18px;
+}
+
+.notification-btn:hover {
+    background: #a3e635;
+    color: #123c3a;
+}
+
+.student-mini-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.student-mini-profile strong {
+    font-size: 14px;
+    color: white;
+}
+
+.profile-icon {
+    width: 42px;
+    height: 42px;
+    background: #d9f99d;
+    color: #14532d;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+}
+
+/* WRAPPER */
+.dashboard-wrapper {
+    display: flex;
+    padding-top: 75px;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.student-sidebar {
+    width: 250px;
+    height: calc(100vh - 75px);
+    position: fixed;
+    top: 75px;
+    left: 0;
+    padding: 24px 15px;
+    background: linear-gradient(180deg, #123c3a, #075e54);
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #a3e635 #123c3a;
+}
+
+.student-sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.student-sidebar::-webkit-scrollbar-thumb {
+    background: #a3e635;
+    border-radius: 10px;
+}
+
+.sidebar-title {
+    color: white;
+    font-size: 17px;
+    font-weight: 700;
+    padding: 0 12px 20px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.18);
+}
+
+.sidebar-title i {
+    color: #bef264;
+    margin-right: 8px;
+}
+
+.student-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.student-menu-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    border-radius: 9px;
+    color: #e0f2f1;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.student-menu-link i {
+    width: 21px;
+    font-size: 17px;
+}
+
+.student-menu-link:hover {
+    background: rgba(190,242,100,0.17);
+    color: white;
+    transform: translateX(3px);
+}
+
+.student-menu-link.active {
+    background: #a3e635;
+    color: #173b32;
+    font-weight: 700;
+}
+
+.menu-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.2);
+    margin: 13px 5px;
+}
+
+.logout-link {
+    color: #fecaca;
+}
+
+/* MAIN */
+.student-main {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    min-height: calc(100vh - 75px);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* PAGE HEADING */
+.page-heading {
+    margin-bottom: 22px;
+}
+
+.page-heading h2 {
+    color: #123c3a;
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.page-heading p {
+    color: #718783;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* LOGOUT CARD */
+.logout-card {
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+    background: white;
+    border: 1px solid #e2eeeb;
+    border-radius: 17px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.04);
+}
+
+.logout-icon {
+    width: 78px;
+    height: 78px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #d1fae5;
+    color: #087f6b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+}
+
+.logout-card h2 {
+    color: #123c3a;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.logout-card h5 {
+    color: #243b3a;
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.logout-description {
+    color: #718783;
+    font-size: 13px;
+    line-height: 1.7;
+    max-width: 470px;
+    margin: 0 auto 25px;
+}
+
+/* STUDENT INFO */
+.student-info-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    background: #f0fdfa;
+    border: 1px solid #d8eee8;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 25px;
+}
+
+.student-avatar {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #d9f99d;
+    color: #14532d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.student-details {
+    text-align: left;
+}
+
+.student-details strong,
+.student-details span,
+.student-details small {
+    display: block;
+}
+
+.student-details strong {
+    color: #123c3a;
+    font-size: 14px;
+}
+
+.student-details span {
+    color: #087f6b;
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+.student-details small {
+    color: #718783;
+    font-size: 11px;
+    margin-top: 2px;
+}
+
+/* BUTTONS */
+.logout-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 25px;
+}
+
+.logout-actions form {
+    margin: 0;
+}
+
+.cancel-btn,
+.logout-btn {
+    min-width: 140px;
+    padding: 11px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.cancel-btn {
+    background: white;
+    color: #087f6b;
+    border: 1px solid #087f6b;
+}
+
+.cancel-btn:hover {
+    background: #087f6b;
+    color: white;
+}
+
+.logout-btn {
+    background: #dc3545;
+    color: white;
+    border: 1px solid #dc3545;
+}
+
+.logout-btn:hover {
+    background: #bb2d3b;
+    color: white;
+}
+
+/* SECURITY NOTE */
+.security-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    text-align: left;
+    padding: 14px;
+    background: #f0fdfa;
+    border: 1px solid #d8eee8;
+    border-radius: 10px;
+}
+
+.security-note > i {
+    color: #087f6b;
+    font-size: 21px;
+}
+
+.security-note strong {
+    color: #123c3a;
+    font-size: 12px;
+}
+
+.security-note p {
+    color: #718783;
+    font-size: 11px;
+    line-height: 1.6;
+    margin: 4px 0 0;
+}
+
+/* FOOTER */
+.student-footer {
+    margin-left: 250px;
+    background: #123c3a;
+    color: #d1fae5;
+    text-align: center;
+    padding: 17px;
+}
+
+.student-footer p {
+    margin: 0;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 1100px) {
+    .logout-card {
+        padding: 30px;
+    }
+}
+
+@media(max-width: 767px) {
+    .student-header {
+        height: 65px;
+        padding: 0 12px;
+    }
+
+    .header-brand h4 {
+        font-size: 12px;
+    }
+
+    .header-brand p {
+        font-size: 10px;
+        margin-left: 0;
+    }
+
+    .student-mini-profile strong {
+        display: none;
+    }
+
+    .student-header-right {
+        gap: 8px;
+    }
+
+    .dashboard-wrapper {
+        padding-top: 65px;
+    }
+
+    .student-sidebar {
+        width: 70px;
+        height: calc(100vh - 65px);
+        top: 65px;
+        padding: 15px 7px;
+    }
+
+    .sidebar-title {
+        text-align: center;
+        font-size: 0;
+        padding: 10px 0 15px;
+    }
+
+    .sidebar-title i {
+        font-size: 20px;
+        margin: 0;
+    }
+
+    .student-menu-link {
+        justify-content: center;
+        padding: 12px 4px;
+    }
+
+    .student-menu-link span {
+        display: none;
+    }
+
+    .student-main {
+        margin-left: 70px;
+        width: calc(100% - 70px);
+        padding: 18px 12px;
+    }
+
+    .student-footer {
+        margin-left: 70px;
+    }
+
+    .logout-card {
+        padding: 25px 18px;
+    }
+
+    .logout-card h2 {
+        font-size: 23px;
+    }
+}
+
+@media(max-width: 480px) {
+    .logout-actions {
+        flex-direction: column;
+    }
+
+    .cancel-btn,
+    .logout-btn {
+        width: 100%;
+    }
+
+    .logout-actions form {
+        width: 100%;
+    }
+
+    .student-info-box {
+        justify-content: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="student-header">
+
+    <div class="header-brand">
+        <h4>
+            <i class="bi bi-mortarboard-fill"></i>
+            Government Girls' Polytechnic Varanasi
+        </h4>
+        <p>Student Management System</p>
+    </div>
+
+    <div class="student-header-right">
+
+        <button class="notification-btn" type="button">
+            <i class="bi bi-bell-fill"></i>
+        </button>
+
+        <div class="student-mini-profile">
+            <div class="profile-icon">
+                <i class="bi bi-person-fill"></i>
+            </div>
+            <strong>{{ student.name }}</strong>
+        </div>
+
+    </div>
+</header>
+
+<div class="dashboard-wrapper">
+
+<!-- SIDEBAR -->
+<aside class="student-sidebar">
+
+    <div class="sidebar-title">
+        <i class="bi bi-grid-1x2-fill"></i>
+        Student Portal
+    </div>
+
+    <nav class="student-menu">
+
+        <a href="{% url 'student_dashboard' %}" class="student-menu-link">
+            <i class="bi bi-house-door-fill"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="{% url 'student_profile' %}" class="student-menu-link">
+            <i class="bi bi-person-fill"></i>
+            <span>My Profile</span>
+        </a>
+
+        <a href="{% url 'student_branch' %}" class="student-menu-link">
+            <i class="bi bi-book-fill"></i>
+            <span>My Courses</span>
+        </a>
+
+        <a href="{% url 'student_attendance' %}" class="student-menu-link">
+            <i class="bi bi-calendar-check-fill"></i>
+            <span>My Attendance</span>
+        </a>
+
+        <a href="{% url 'student_marks' %}" class="student-menu-link">
+            <i class="bi bi-bar-chart-fill"></i>
+            <span>My Marks</span>
+        </a>
+
+        <a href="{% url 'student_fee' %}" class="student-menu-link">
+            <i class="bi bi-cash-coin"></i>
+            <span>My Fees</span>
+        </a>
+
+        <a href="{% url 'student_hostelfee' %}" class="student-menu-link">
+            <i class="bi bi-building-fill"></i>
+            <span>Hostel Fee</span>
+        </a>
+
+        <a href="{% url 'student_notice' %}" class="student-menu-link">
+            <i class="bi bi-bell-fill"></i>
+            <span>Notices</span>
+        </a>
+
+        <div class="menu-divider"></div>
+
+        <a href="{% url 'student_logout' %}" class="student-menu-link logout-link active">
+            <i class="bi bi-box-arrow-right"></i>
+            <span>Logout</span>
+        </a>
+
+    </nav>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="student-main">
+
+    <div class="page-heading">
+        <h2>
+            <i class="bi bi-box-arrow-right"></i> Logout
+        </h2>
+        <p>Student Portal / Logout</p>
+    </div>
+
+    <section class="logout-card">
+
+        <div class="logout-icon">
+            <i class="bi bi-box-arrow-right"></i>
+        </div>
+
+        <h2>Logout</h2>
+        <h5>Are you sure you want to logout?</h5>
+
+        <p class="logout-description">
+            You are about to logout from your student account.
+            After logout, you will be redirected to the login page.
+        </p>
+
+        <!-- STUDENT DETAILS -->
+        <div class="student-info-box">
+
+            <div class="student-avatar">
+                <i class="bi bi-person-fill"></i>
+            </div>
+
+            <div class="student-details">
+                <strong>{{ student.name }}</strong>
+                <span>{{ student.branch|default:"Branch not available" }}</span>
+                <small>Student Account</small>
+            </div>
+
+        </div>
+
+        <!-- LOGOUT BUTTONS -->
+        <div class="logout-actions">
+
+            <a href="{% url 'student_dashboard' %}" class="cancel-btn">
+                <i class="bi bi-arrow-left"></i>
+                Cancel
+            </a>
+
+            <form method="POST" action="{% url 'student_logout' %}">
+                {% csrf_token %}
+
+                <button type="submit" class="logout-btn">
+                    <i class="bi bi-box-arrow-right"></i>
+                    Confirm Logout
+                </button>
+            </form>
+
+        </div>
+
+        <!-- SECURITY NOTE -->
+        <div class="security-note">
+
+            <i class="bi bi-shield-check"></i>
+
+            <div>
+                <strong>Account Security</strong>
+
+                <p>
+                    Always logout after using the student portal,
+                    especially when using a shared computer.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+</div>
+
+<!-- FOOTER -->
+<footer class="student-footer">
+    <p>
+        © 2026 Government Girls' Polytechnic Varanasi.
+        Student Management System.
+    </p>
+</footer>
+
+</body>
+</html>

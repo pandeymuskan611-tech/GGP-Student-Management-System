@@ -1,0 +1,1280 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gallery | Student Management System | GGP Varanasi</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+    :root {
+        --dark-teal: #123C3A;
+        --deep-teal: #075E54;
+        --emerald: #087F6B;
+        --mint: #EAF4F1;
+        --light-green: #D5EDE5;
+        --lime: #F0F7D9;
+        --white: #FFFFFF;
+        --dark-text: #243B3A;
+        --muted-text: #647572;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 85px;
+    }
+
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: var(--mint);
+        color: var(--dark-text);
+        padding-top: 78px;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow-x: hidden;
+    }
+
+    a {
+        text-decoration: none;
+    }
+
+    /* NAVBAR */
+
+    .main-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 9999;
+        background: var(--dark-teal);
+        box-shadow: 0 3px 15px rgba(0,0,0,.12);
+    }
+
+    .main-header .navbar {
+        min-height: 78px;
+        padding: 10px 0;
+        background: var(--dark-teal);
+    }
+
+    .navbar-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: white !important;
+    }
+
+    .brand-icon {
+        width: 45px;
+        height: 45px;
+        min-width: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--emerald);
+        color: white;
+        border-radius: 10px;
+        font-size: 23px;
+    }
+
+    .brand-text {
+        font-size: 17px;
+        font-weight: 800;
+        line-height: 1.2;
+    }
+
+    .brand-text span {
+        color: var(--lime);
+    }
+
+    .brand-text small {
+        display: block;
+        color: #d5e9e5;
+        font-size: 10px;
+        font-weight: 400;
+        margin-top: 4px;
+    }
+
+    .main-header .navbar-nav {
+        gap: 4px;
+    }
+
+    .main-header .nav-link {
+        color: #eaf5f2 !important;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 10px 11px !important;
+        border-radius: 7px;
+        transition: .3s;
+    }
+
+    .main-header .nav-link:hover,
+    .main-header .nav-link.active {
+        color: white !important;
+        background: var(--emerald);
+    }
+
+    .login-btn,
+    .register-btn {
+        display: inline-block;
+        padding: 10px 16px;
+        border-radius: 7px;
+        font-size: 14px;
+        font-weight: 700;
+        text-align: center;
+        transition: .3s;
+    }
+
+    .login-btn {
+        color: white;
+        border: 1px solid #d5e9e5;
+    }
+
+    .login-btn:hover {
+        background: white;
+        color: var(--dark-teal);
+    }
+
+    .register-btn {
+        background: var(--lime);
+        color: var(--dark-teal);
+    }
+
+    .register-btn:hover {
+        background: white;
+        color: var(--dark-teal);
+    }
+
+    .navbar-toggler {
+        border: 1px solid rgba(255,255,255,.6);
+    }
+
+    .navbar-toggler-icon {
+        filter: brightness(0) invert(1);
+    }
+
+    .navbar-toggler:focus {
+        box-shadow: 0 0 0 3px rgba(163,230,53,.3);
+    }
+
+    /* HERO SECTION - SAME AS HOME */
+
+    .hero-section {
+        background: linear-gradient(120deg, #EAF4F1, #D5EDE5);
+        padding: 65px 0;
+    }
+
+    .hero-content {
+        padding-right: 20px;
+    }
+
+    .hero-small-title {
+        display: inline-block;
+        background: white;
+        padding: 8px 15px;
+        border-radius: 30px;
+        color: var(--emerald);
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 18px;
+    }
+
+    .hero-content h1 {
+        color: var(--dark-teal);
+        font-size: clamp(32px, 4vw, 47px);
+        line-height: 1.2;
+        font-weight: 800;
+        margin-bottom: 18px;
+    }
+
+    .hero-content h1 span {
+        color: var(--emerald);
+    }
+
+    .hero-content p {
+        color: var(--muted-text);
+        font-size: 16px;
+        line-height: 1.8;
+        max-width: 560px;
+        margin-bottom: 25px;
+    }
+
+    .hero-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .hero-buttons .btn {
+        border-radius: 8px;
+        font-weight: 700;
+        padding: 11px 20px;
+    }
+
+    .hero-buttons .btn-success {
+        background: var(--emerald);
+        border-color: var(--emerald);
+        color: white;
+    }
+
+    .hero-buttons .btn-success:hover {
+        background: var(--dark-teal);
+        border-color: var(--dark-teal);
+    }
+
+    .hero-buttons .btn-outline-light {
+        color: var(--dark-teal);
+        border-color: var(--emerald);
+    }
+
+    .hero-buttons .btn-outline-light:hover {
+        background: var(--emerald);
+        color: white;
+    }
+
+    .hero-image-box img {
+        width: 100%;
+        max-height: 370px;
+        object-fit: cover;
+        border-radius: 18px;
+        border: 5px solid white;
+        box-shadow: 0 8px 25px rgba(18,60,58,.12);
+    }
+
+    /* COMMON HEADINGS */
+
+    .section-heading {
+        margin-bottom: 20px;
+    }
+
+    .section-heading span {
+        color: var(--emerald);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1.4px;
+    }
+
+    .section-heading h2 {
+        color: var(--dark-teal);
+        font-size: 32px;
+        font-weight: 800;
+        margin-top: 8px;
+        line-height: 1.3;
+    }
+
+    .section-heading h2 strong {
+        color: var(--emerald);
+    }
+
+    /* GALLERY INTRO */
+
+    .gallery-intro {
+        background: white;
+        padding: 65px 0;
+    }
+
+    .gallery-intro-image {
+        position: relative;
+    }
+
+    .gallery-intro-image img {
+        width: 100%;
+        height: 340px;
+        object-fit: cover;
+        border-radius: 16px;
+        box-shadow: 0 7px 22px rgba(0,0,0,.09);
+    }
+
+    .gallery-image-badge {
+        position: absolute;
+        bottom: 15px;
+        left: 15px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: white;
+        padding: 12px 16px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0,0,0,.12);
+    }
+
+    .gallery-image-badge > i {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: var(--light-green);
+        color: var(--emerald);
+        font-size: 20px;
+    }
+
+    .gallery-image-badge strong,
+    .gallery-image-badge small {
+        display: block;
+    }
+
+    .gallery-image-badge strong {
+        color: var(--dark-teal);
+    }
+
+    .gallery-image-badge small {
+        color: var(--muted-text);
+    }
+
+    .gallery-text {
+        color: var(--muted-text);
+        font-size: 15px;
+        line-height: 1.8;
+        margin-bottom: 14px;
+    }
+
+    .gallery-points {
+        margin-top: 18px;
+    }
+
+    .gallery-points div {
+        color: var(--dark-text);
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 11px;
+    }
+
+    .gallery-points i {
+        color: var(--emerald);
+        margin-right: 8px;
+    }
+
+    /* MAIN GALLERY */
+
+    .gallery-section {
+        background: var(--mint);
+        padding: 65px 0;
+    }
+
+    .gallery-heading {
+        max-width: 700px;
+        margin: 0 auto 30px;
+    }
+
+    .gallery-heading span {
+        color: var(--emerald);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1.4px;
+    }
+
+    .gallery-heading h2 {
+        color: var(--dark-teal);
+        font-size: 32px;
+        font-weight: 800;
+        margin: 8px 0;
+    }
+
+    .gallery-heading h2 strong {
+        color: var(--emerald);
+    }
+
+    .gallery-heading p {
+        color: var(--muted-text);
+        line-height: 1.7;
+        margin: 0;
+    }
+
+    /* GALLERY CARDS */
+
+    .gallery-card {
+        position: relative;
+        height: 280px;
+        overflow: hidden;
+        border-radius: 15px;
+        background: white;
+        box-shadow: 0 4px 16px rgba(18,60,58,.08);
+        transition: .3s;
+    }
+
+    .gallery-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 9px 22px rgba(18,60,58,.13);
+    }
+
+    .gallery-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: .4s;
+    }
+
+    .gallery-card:hover img {
+        transform: scale(1.06);
+    }
+
+    .gallery-overlay {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        padding: 45px 18px 16px;
+        background: linear-gradient(transparent, rgba(18,60,58,.88));
+        color: white;
+    }
+
+    .gallery-overlay i {
+        color: #C9EFA0;
+        font-size: 20px;
+        margin-bottom: 5px;
+    }
+
+    .gallery-overlay h5 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    .gallery-overlay p {
+        margin: 5px 0 0;
+        color: #e2efeb;
+        font-size: 13px;
+    }
+
+    /* ACTIVITY HIGHLIGHTS */
+
+    .gallery-highlights {
+        background: white;
+        padding: 65px 0;
+    }
+
+    .highlight-heading {
+        max-width: 700px;
+        margin: 0 auto 30px;
+    }
+
+    .highlight-heading span {
+        color: var(--emerald);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1.4px;
+    }
+
+    .highlight-heading h2 {
+        color: var(--dark-teal);
+        font-size: 32px;
+        font-weight: 800;
+        margin: 8px 0;
+    }
+
+    .highlight-heading h2 strong {
+        color: var(--emerald);
+    }
+
+    .highlight-heading p {
+        color: var(--muted-text);
+        line-height: 1.7;
+        margin: 0;
+    }
+
+    .highlight-card {
+        height: 100%;
+        padding: 25px 18px;
+        text-align: center;
+        border-radius: 13px;
+        background: var(--mint);
+        border: 1px solid #e1ebe7;
+        transition: .3s;
+    }
+
+    .highlight-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(18,60,58,.09);
+    }
+
+    .highlight-icon {
+        width: 60px;
+        height: 60px;
+        margin: auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 14px;
+        background: var(--light-green);
+        color: var(--emerald);
+        font-size: 26px;
+    }
+
+    .highlight-card h4 {
+        color: var(--dark-teal);
+        font-size: 17px;
+        font-weight: 700;
+        margin-top: 15px;
+    }
+
+    .highlight-card p {
+        color: var(--muted-text);
+        font-size: 13px;
+        line-height: 1.7;
+        margin: 0;
+    }
+
+    /* CTA */
+
+    .gallery-cta {
+        background: linear-gradient(120deg, #EAF4F1, #D5EDE5);
+        padding: 55px 20px;
+        text-align: center;
+        color: var(--dark-teal);
+    }
+
+    .gallery-cta > .container > i {
+        font-size: 40px;
+        color: var(--emerald);
+    }
+
+    .gallery-cta h2 {
+        font-size: 30px;
+        font-weight: 800;
+        margin: 12px 0;
+    }
+
+    .gallery-cta p {
+        max-width: 680px;
+        margin: auto;
+        color: var(--muted-text);
+        line-height: 1.7;
+    }
+
+    .gallery-cta-buttons {
+        margin-top: 22px;
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .gallery-cta-buttons .btn {
+        padding: 11px 22px;
+        border-radius: 8px;
+        font-weight: 700;
+    }
+
+    /* BUTTONS */
+
+    .btn-primary {
+        background: var(--emerald);
+        border-color: var(--emerald);
+        color: white;
+        font-weight: 600;
+    }
+
+    .btn-primary:hover {
+        background: var(--dark-teal);
+        border-color: var(--dark-teal);
+    }
+
+    .btn-outline-primary {
+        color: var(--emerald);
+        border-color: var(--emerald);
+        font-weight: 600;
+    }
+
+    .btn-outline-primary:hover {
+        background: var(--emerald);
+        border-color: var(--emerald);
+        color: white;
+    }
+
+    /* FOOTER */
+
+    .footer {
+        background: var(--dark-teal);
+        color: white;
+        padding: 45px 0 18px;
+        margin-top: auto;
+    }
+
+    .footer h4,
+    .footer h5 {
+        color: white;
+        margin-bottom: 16px;
+        font-weight: 700;
+    }
+
+    .footer h4 {
+        font-size: 19px;
+    }
+
+    .footer h5 {
+        font-size: 16px;
+    }
+
+    .footer p {
+        color: #c5d8d3;
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .footer a {
+        display: block;
+        color: #c5d8d3;
+        font-size: 13px;
+        margin-bottom: 9px;
+        transition: .3s;
+    }
+
+    .footer a:hover {
+        color: var(--lime);
+    }
+
+    .social-icons {
+        display: flex;
+        gap: 10px;
+        margin-top: 14px;
+    }
+
+    .social-icons a {
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255,255,255,.12);
+        color: white;
+        border-radius: 50%;
+        margin: 0;
+    }
+
+    .social-icons a:hover {
+        background: var(--emerald);
+    }
+
+    .footer hr {
+        border-color: rgba(255,255,255,.2);
+        margin: 28px 0 18px;
+    }
+
+    .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .footer-bottom p {
+        margin: 0;
+        font-size: 12px;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 991px) {
+        body {
+            padding-top: 75px;
+        }
+
+        .main-header .navbar {
+            min-height: 75px;
+        }
+
+        .main-header .navbar-collapse {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: var(--dark-teal);
+            padding: 15px 20px 20px;
+            border-top: 1px solid rgba(255,255,255,.15);
+            box-shadow: 0 7px 16px rgba(0,0,0,.15);
+            max-height: 75vh;
+            overflow-y: auto;
+        }
+
+        .main-header .navbar-nav {
+            width: 100%;
+            align-items: stretch !important;
+            gap: 5px;
+        }
+
+        .main-header .nav-item {
+            width: 100%;
+        }
+
+        .main-header .nav-link {
+            display: block;
+            padding: 11px 13px !important;
+        }
+
+        .login-btn,
+        .register-btn {
+            display: block;
+            margin-top: 8px;
+        }
+
+        .main-header .navbar-nav .ms-lg-3,
+        .main-header .navbar-nav .ms-lg-2 {
+            margin-left: 0 !important;
+        }
+
+        .hero-content {
+            padding-right: 0;
+            margin-bottom: 25px;
+        }
+    }
+
+    @media (max-width: 767px) {
+        .hero-section {
+            padding: 45px 0;
+        }
+
+        .hero-content h1 {
+            font-size: 34px;
+        }
+
+        .hero-content p {
+            font-size: 14px;
+        }
+
+        .gallery-intro,
+        .gallery-section,
+        .gallery-highlights {
+            padding: 50px 0;
+        }
+
+        .gallery-intro-image img {
+            height: 270px;
+        }
+
+        .section-heading h2,
+        .gallery-heading h2,
+        .highlight-heading h2 {
+            font-size: 27px;
+        }
+
+        .gallery-card {
+            height: 250px;
+        }
+
+        .gallery-cta h2 {
+            font-size: 27px;
+        }
+
+        .footer-bottom {
+            flex-direction: column;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            font-size: 21px;
+        }
+
+        .brand-text {
+            font-size: 14px;
+        }
+
+        .brand-text small {
+            font-size: 9px;
+        }
+
+        .hero-content h1 {
+            font-size: 29px;
+        }
+
+        .hero-buttons {
+            flex-direction: column;
+        }
+
+        .hero-buttons .btn {
+            width: 100%;
+        }
+
+        .gallery-image-badge {
+            left: 10px;
+            bottom: 10px;
+        }
+
+        .gallery-card {
+            height: 230px;
+        }
+
+        .gallery-overlay h5 {
+            font-size: 16px;
+        }
+
+        .gallery-cta h2 {
+            font-size: 24px;
+        }
+    }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="main-header">
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid px-lg-5">
+
+            <a class="navbar-brand" href="{% url 'home' %}">
+                <span class="brand-icon">
+                    <i class="bi bi-mortarboard-fill"></i>
+                </span>
+
+                <span class="brand-text">
+                    GGP <span>STUDENT PORTAL</span>
+                    <small>Government Girls' Polytechnic, Varanasi</small>
+                </span>
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#ggpNavbar"
+                    aria-controls="ggpNavbar"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="ggpNavbar">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'home' %}">
+                            <i class="bi bi-house-door"></i> Home
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'aboutus' %}">About Us</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'branch' %}">Branches</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{% url 'gallery' %}">Gallery</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'noticeboard' %}">Notice Board</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'home' %}#contact">Contact</a>
+                    </li>
+
+                    <li class="nav-item ms-lg-3">
+                        <a class="login-btn" href="{% url 'loginform' %}">
+                            <i class="bi bi-box-arrow-in-right"></i> Login
+                        </a>
+                    </li>
+
+                    <li class="nav-item ms-lg-2">
+                        <a class="register-btn" href="{% url 'register' %}">
+                            Register <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <div class="col-lg-6">
+                <div class="hero-content">
+
+                    <span class="hero-small-title">
+                        <i class="bi bi-camera-fill"></i>
+                        Welcome to GGP Varanasi
+                    </span>
+
+                    <h1>
+                        Explore Our
+                        <span>College Gallery</span>
+                    </h1>
+
+                    <p>
+                        Explore memorable moments, academic activities,
+                        practical learning and events at Government Girls'
+                        Polytechnic Varanasi.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#campus-gallery" class="btn btn-success btn-lg">
+                            <i class="bi bi-images me-2"></i>
+                            View Gallery
+                        </a>
+
+                        <a href="#campus-moments" class="btn btn-outline-light btn-lg">
+                            Explore More
+                            <i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="hero-image-box">
+                    <img src="{% static 'webapp2/image/Annual Function.jpg' %}"
+                         alt="GGP Varanasi Annual Function">
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- GALLERY INTRO -->
+
+<section class="gallery-intro" id="campus-moments">
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+                <div class="gallery-intro-image">
+
+                    <img src="{% static 'webapp2/image/Annual Function.jpg' %}"
+                         alt="GGP Varanasi College Activity">
+
+                    <div class="gallery-image-badge">
+                        <i class="bi bi-camera-fill"></i>
+                        <div>
+                            <strong>GGP Varanasi</strong>
+                            <small>Moments • Learning • Activities</small>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="section-heading">
+                    <span>CAMPUS MOMENTS</span>
+                    <h2>
+                        Learning Beyond the
+                        <strong>Classroom</strong>
+                    </h2>
+                </div>
+
+                <p class="gallery-text">
+                    Our gallery showcases different academic,
+                    practical and extracurricular activities
+                    connected with student life.
+                </p>
+
+                <p class="gallery-text">
+                    From classroom learning and computer labs
+                    to cultural and sports activities, these
+                    moments represent different aspects of
+                    student development.
+                </p>
+
+                <div class="gallery-points">
+                    <div><i class="bi bi-check-circle-fill"></i> Academic Activities</div>
+                    <div><i class="bi bi-check-circle-fill"></i> Practical Learning</div>
+                    <div><i class="bi bi-check-circle-fill"></i> Cultural Activities</div>
+                    <div><i class="bi bi-check-circle-fill"></i> Sports & Student Activities</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- MAIN GALLERY -->
+
+<section class="gallery-section" id="campus-gallery">
+    <div class="container">
+
+        <div class="text-center gallery-heading">
+            <span>CAMPUS GALLERY</span>
+            <h2>Explore Our <strong>Moments</strong></h2>
+            <p>
+                A glimpse of activities, facilities and memorable
+                moments from student life.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-4 col-md-6">
+                <div class="gallery-card">
+                    <img src="{% static 'webapp2/image/Annual Function.jpg' %}"
+                         alt="Annual Function">
+                    <div class="gallery-overlay">
+                        <i class="bi bi-calendar-event-fill"></i>
+                        <h5>Annual Function</h5>
+                        <p>Cultural & academic activities</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="gallery-card">
+                    <img src="{% static 'webapp2/image/smart room.jpg' %}"
+                         alt="Smart Classroom">
+                    <div class="gallery-overlay">
+                        <i class="bi bi-display-fill"></i>
+                        <h5>Smart Classroom</h5>
+                        <p>Digital learning environment</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="gallery-card">
+                    <img src="{% static 'webapp2/image/computer lap.jpg' %}"
+                         alt="Computer Lab">
+                    <div class="gallery-overlay">
+                        <i class="bi bi-pc-display"></i>
+                        <h5>Computer Lab</h5>
+                        <p>Practical technical learning</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="gallery-card">
+                    <img src="{% static 'webapp2/image/library.jpg' %}"
+                         alt="College Library">
+                    <div class="gallery-overlay">
+                        <i class="bi bi-book-half"></i>
+                        <h5>Library</h5>
+                        <p>Learning & reading resources</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="gallery-card">
+                    <img src="{% static 'webapp2/image/ScienceLab.jpg' %}"
+                         alt="Science Lab">
+                    <div class="gallery-overlay">
+                        <i class="bi bi-beaker-fill"></i>
+                        <h5>IT Lab</h5>
+                        <p>Practical education</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="gallery-card">
+                    <img src="{% static 'webapp2/image/sports.jpg' %}"
+                         alt="Sports Activities">
+                    <div class="gallery-overlay">
+                        <i class="bi bi-trophy-fill"></i>
+                        <h5>Sports Activities</h5>
+                        <p>Sports & student activities</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ACTIVITY HIGHLIGHTS -->
+
+<section class="gallery-highlights">
+    <div class="container">
+
+        <div class="text-center highlight-heading">
+            <span>CAMPUS LIFE</span>
+            <h2>Student <strong>Activities</strong></h2>
+            <p>
+                Education, practical skills and activities
+                together create a meaningful student experience.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-3 col-md-6">
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <i class="bi bi-laptop-fill"></i>
+                    </div>
+                    <h4>Practical Learning</h4>
+                    <p>
+                        Technical learning through practical
+                        activities and laboratory work.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                    <h4>Student Activities</h4>
+                    <p>
+                        Opportunities for teamwork,
+                        participation and student engagement.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <i class="bi bi-music-note-beamed"></i>
+                    </div>
+                    <h4>Cultural Events</h4>
+                    <p>
+                        Cultural and college activities
+                        that encourage creativity.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <i class="bi bi-trophy-fill"></i>
+                    </div>
+                    <h4>Sports</h4>
+                    <p>
+                        Sports and activities supporting
+                        teamwork and active participation.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- DIGITAL SMS CTA -->
+
+<section class="gallery-cta">
+    <div class="container text-center">
+
+        <i class="bi bi-mortarboard-fill"></i>
+
+        <h2>GGP Student Management System</h2>
+
+        <p>
+            Stay connected with courses, attendance, marks,
+            notices and other student-related information
+            through the digital student portal.
+        </p>
+
+        <div class="gallery-cta-buttons">
+            <a href="{% url 'loginform' %}" class="btn btn-primary">
+                Student Login
+                <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+
+            <a href="{% url 'aboutus' %}" class="btn btn-outline-primary">
+                About GGP
+                <i class="bi bi-info-circle ms-2"></i>
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer" id="contact">
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-lg-4">
+                <h4>
+                    <i class="bi bi-mortarboard-fill me-2"></i>
+                    Student Management System
+                </h4>
+
+                <p>
+                    A digital platform designed to manage student information,
+                    attendance, marks, courses and fees efficiently.
+                </p>
+            </div>
+
+            <div class="col-lg-2 col-md-6">
+                <h5>Quick Links</h5>
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'aboutus' %}">About Us</a>
+                <a href="{% url 'branch' %}">Branches</a>
+                <a href="{% url 'gallery' %}">Gallery</a>
+                <a href="{% url 'noticeboard' %}">Notice Board</a>
+            </div>
+
+            <div class="col-lg-2 col-md-6">
+                <h5>Student</h5>
+                <a href="{% url 'loginform' %}">Login</a>
+                <a href="{% url 'register' %}">Register</a>
+                <a href="{% url 'loginform' %}">Dashboard</a>
+                <a href="{% url 'loginform' %}">Attendance</a>
+                <a href="{% url 'loginform' %}">Marks</a>
+            </div>
+
+            <div class="col-lg-4">
+                <h5>Contact Us</h5>
+
+                <p>
+                    <i class="bi bi-geo-alt-fill me-2"></i>
+                    Varanasi, Uttar Pradesh, India
+                </p>
+
+                <p>
+                    <i class="bi bi-telephone-fill me-2"></i>
+                    +91 1234567890
+                </p>
+
+                <p>
+                    <i class="bi bi-envelope-fill me-2"></i>
+                    info@ggpvaranasi.com
+                </p>
+
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="footer-bottom">
+            <p>© 2026 Government Girls' Polytechnic Varanasi. All Rights Reserved.</p>
+            <p>Student Management System</p>
+        </div>
+
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
