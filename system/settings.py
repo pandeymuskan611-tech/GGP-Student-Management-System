@@ -25,7 +25,9 @@ SECRET_KEY = 'django-insecure-wpr3p*s1ny7ncz47u82h@%t3k+arn_5tx--r8!#sd8fbc=9d9c
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['ggp-student-management-system.onrender.com']
+
+DEBUG = False
 
 
 # Application definition
