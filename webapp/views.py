@@ -138,7 +138,6 @@ def student_profile(request):
         "Dashboard/Profile.html",
         {"student": student}
     )
-    
 
 def student_branch(request):
     student_id = request.session.get("student_id")
@@ -148,14 +147,21 @@ def student_branch(request):
 
     try:
         student = Register.objects.get(id=student_id)
+
+        return render(
+            request,
+            "Dashboard/Branch.html",
+            {"student": student}
+        )
+
     except Register.DoesNotExist:
+        request.session.flush()
         return redirect("loginform")
 
-    return render(
-        request,
-        "Dashboard/Branch.html",
-        {"student": student}
-    )
+    except Exception as e:
+        print("COURSE PAGE ERROR:", repr(e))
+        raise    
+
 def student_attendance(request):
 
     student_id = request.session.get("student_id")
