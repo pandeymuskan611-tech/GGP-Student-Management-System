@@ -150,7 +150,7 @@ def student_branch(request):
 
         return render(
             request,
-            "Dashboard/Branch.html",
+            "Dashboard/branch.html",
             {"student": student}
         )
 
